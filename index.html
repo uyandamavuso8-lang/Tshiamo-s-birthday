@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+    font-family: "Bidena";
+    src: url("Bidenatrial.ttf") format("truetype");
+}
+
+/* Reset */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+
+body{
+    background-image: url("Tiny elephants.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Bidena", cursive;
+}
+
+.time-box h1{
+    font-family: Georgia, serif;
+}
+
+/* Countdown Container */
+
+.countdown{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Individual Time Boxes */
+
+.time-box{
+    width: 180px;
+    height: 180px;
+
+    border: 3px solid black;
+    border-radius: 40px;
+
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    transition: 0.3s ease;
+}
+
+.time-box:hover{
+    transform: translateY(-8px);
+}
+
+/* Numbers */
+
+.time-box h1{
+    font-size: 5rem;
+    color: black;
+    line-height: 1;
+}
+
+/* Labels */
+
+.time-box p{
+    margin-top: 10px;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: black;
+}
+
+/* Button */
+
+button{
+    padding: 15px 40px;
+
+    font-size: 1.5rem;
+    font-family: "Bidena", cursive;
+
+    border: 2px solid black;
+    border-radius: 60px;
+
+    background: #8de8ff;
+    color: black;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+button:hover:not(:disabled){
+    transform: scale(1.08);
+    background: #5edcff;
+}
+
+button:disabled{
+    background: rgba(255,255,255,.5);
+    color: #666;
+    cursor: not-allowed;
+    opacity: .7;
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+    .countdown{
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .time-box{
+        width: 140px;
+        height: 140px;
+    }
+
+    .time-box h1{
+        font-size: 3.5rem;
+    }
+
+    .time-box p{
+        font-size: 1.1rem;
+    }
+
+    body{
+    background-color: #8de8ff;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <h1 id="days">00</h1>
+            <p>Days</p>
+        </div>
+
+        <div class="time-box">
+            <h1 id="hours">00</h1>
+            <p>Hours</p>
+        </div>
+
+        <div class="time-box">
+            <h1 id="minutes">00</h1>
+            <p>Minutes</p>
+        </div>
+
+        <div class="time-box">
+            <h1 id="seconds">00</h1>
+            <p>Seconds</p>
+        </div>
+
+    </div>
+
+    <button id="nextBtn" disabled >Click Me 😊</button>
+
+<script>
+    // Get the HTML elements
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // Set the countdown target date
+    // Change this back to 2026, 6, 11 when you're done testing
+    const targetDate = new Date(2026, 6, 11, 0, 0, 0);
+
+    // Declare timer first
+    let timer;
+
+    function updateCountdown() {
+
+        const now = new Date();
+        const difference = targetDate - now;
+
+        // Countdown finished
+        if (difference <= 0) {
+
+            clearInterval(timer);
+
+            days.textContent = "00";
+            hours.textContent = "00";
+            minutes.textContent = "00";
+            seconds.textContent = "00";
+
+            nextBtn.disabled = false;
+            nextBtn.textContent = "Enter 💖";
+
+            return;
+        }
+
+        // Calculate remaining time
+        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const h = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((difference / (1000 * 60)) % 60);
+        const s = Math.floor((difference / 1000) % 60);
+
+        // Display
+        days.textContent = String(d).padStart(2, "0");
+        hours.textContent = String(h).padStart(2, "0");
+        minutes.textContent = String(m).padStart(2, "0");
+        seconds.textContent = String(s).padStart(2, "0");
+    }
+
+    // Create the timer FIRST
+    timer = setInterval(updateCountdown, 1000);
+
+    // Then run once immediately
+    updateCountdown();
+
+    // Button click
+    nextBtn.addEventListener("click", function () {
+        window.location.href = "page2.html";
+    });
+
+</script>
+
+</body>
+</html>
+
+
